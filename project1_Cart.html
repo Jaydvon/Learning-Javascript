@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Cart Project</title>
+  </head>
+
+  <body>
+    <h1>Cart Quantity</h1>
+
+    <div class="buttons">
+      <button id="quantity">Show Quantity</button>
+      <button id="add">Add to Cart</button>
+      <button id="plus2">+2</button>
+      <button id="plus3">+3</button>
+      <button id="reset">Reset Cart</button>
+    </div>
+  </body>
+</html>
+
+<script>
+  let quantity = 0;
+  let cart = document.getElementById("quantity");
+  let addToCart = document.getElementById("add");
+  let plus2 = document.getElementById("plus2");
+  let plus3 = document.getElementById("plus3");
+  let reset = document.getElementById("reset");
+
+  cart.onclick = function () {
+    console.log(`Cart quantity: ${quantity}`);
+  };
+
+  addToCart.onclick = function () {
+    quantity++;
+    // console.log(`Cart quantity: ${quanity}`);
+  };
+  plus2.onclick = function () {
+    quantity += 2;
+    // console.log(`Cart quantity: ${quanity}`);
+  };
+  plus3.onclick = function () {
+    quantity += 3;
+    // console.log(`Cart quantity: ${quanity}`);
+  };
+  reset.onclick = function () {
+    quantity = 0;
+    // console.log(`Cart quantity: ${quanity}`);
+  };
+</script>

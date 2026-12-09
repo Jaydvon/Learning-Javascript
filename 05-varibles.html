@@ -1,0 +1,30 @@
+<!doctype html>
+
+<head>
+  <title>Lesson 5: Variables</title>
+  <link rel="stylesheet" href="assets/css/syle.css" />
+</head>
+
+<body>
+  <p id="myP"></p>
+</body>
+
+<script>
+  let myName;
+  let lastName = "Doe";
+  let myAge = 25;
+
+  let names = ["John", "Jane", "Jack", "Jill"];
+  let lastNames = ["Doe", "Smith", "Johnson", "Williams"];
+
+  let randomNum;
+
+  let random1 = Math.floor(Math.random() * 4);
+  let random2 = Math.floor(Math.random() * 4);
+
+  myName = names[random1];
+  lastName = lastNames[random2];
+
+  document.getElementById("myP").textContent =
+    `My name is ${myName} ${lastName} and I am ${myAge} years old. `;
+</script>

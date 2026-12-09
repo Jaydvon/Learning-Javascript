@@ -41,7 +41,7 @@ let random = Math.random();
 //number 1-6 the plus 1 is to make it 1-6 instead of 0-5
 let random2 = Math.floor(Math.random() * 6) + 1;
 // how to set min and max range for random number
-const min = 0;
+const min = 25;
 const max = 99;
 let random3 = Math.floor(Math.random() * (max - min)) + min;
 

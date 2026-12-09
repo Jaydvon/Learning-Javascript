@@ -1,0 +1,97 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Basketball Shot Tracker</title>
+
+    <style>
+      body {
+        margin: 0;
+        display: grid;
+        place-items: center;
+      }
+
+      .page {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        text-align: center;
+      }
+      .button-row {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      button {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        text-align: center;
+        display: grid;
+        justify-content: center;
+        place-items: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 16px;
+        margin: 0px 0px;
+        cursor: pointer;
+      }
+      label {
+        font-size: 24px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Basketball Shot Tracker</h1>
+    <div class="page">
+      <label id="counter" class="Count"> 0 </label><br />
+      <div class="button-row">
+        <button id="btn" class="btnColor">Take Shot</button>
+        <button id="undo" class="undo">Undo</button>
+      </div>
+      <label id="num" class="Count"> 0 </label><br />
+    </div>
+  </body>
+</html>
+
+<script>
+  let button = document.getElementById("btn");
+  let undo = document.getElementById("undo");
+  let label = document.getElementById("counter");
+  let count = 0;
+
+  let makeOrMiss = ["make", "miss"];
+  //let randomNum = Math.floor(Math.random() * 2);
+  let result;
+  let makes = 0;
+
+  button.onclick = function () {
+    count++;
+    let randomNum = Math.floor(Math.random() * 2);
+    document.getElementById("num").textContent = randomNum;
+
+    result = makeOrMiss[randomNum];
+    if (result == makeOrMiss[0]) {
+      makes++;
+    }
+
+    label.textContent = `${makes} / ${count}`;
+
+    document.getElementById("num").textContent = (makes / count) * 100;
+  };
+  undo.onclick = function () {
+    count--;
+    if (count <= 0) {
+      alert("below zero must refresh page");
+    }
+    if (result == makeOrMiss[0]) {
+      makes--;
+    }
+    label.textContent = `${makes} / ${count}`;
+    document.getElementById("num").textContent = (makes / count) * 100;
+  };
+</script>
