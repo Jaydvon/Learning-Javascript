@@ -1,0 +1,92 @@
+<!doctype html>
+
+<html>
+  <head>
+    <title>Rock Paper Scissors</title>
+  </head>
+  <body>
+    <h1>Rock Paper Scissors</h1>
+    <p id="myP"></p>
+
+    <div class="btns" id="btns">
+      <button id="rock">Rock</button>
+      <button id="paper">Paper</button>
+      <button id="scissors">Scissors</button>
+    </div>
+    <p id="score"></p>
+  </body>
+</html>
+
+<script>
+  console.log(typeof true);
+  let rock = document.getElementById("rock");
+  let paper = document.getElementById("paper");
+  let scissors = document.getElementById("scissors");
+  let score = document.getElementById("score");
+  let btn = document.getElementById("btns");
+  let playerScore = 0;
+  let computerScore = 0;
+
+  let choice = ["rock", "paper", "scissors"];
+  let randomNum;
+  let computerChoice;
+  function pickcomputerChoice() {
+    randomNum = Math.floor(Math.random() * 3);
+    computerChoice = choice[randomNum];
+    console.log(computerChoice);
+  }
+
+  rock.onclick = function () {
+    pickcomputerChoice();
+
+    if (computerChoice === choice[0]) {
+      document.getElementById("myP").textContent =
+        "You chose rock. Computer chose Rock.Tie";
+    } else if (computerChoice === choice[1]) {
+      document.getElementById("myP").textContent =
+        `You chose rock. Computer chose ${computerChoice}. You Lose`;
+      computerScore++;
+    } else {
+      document.getElementById("myP").textContent =
+        `You chose rock. Computer chose ${computerChoice}. You Win`;
+      playerScore++;
+    }
+    score.textContent = `Player: ${playerScore} | Computer: ${computerScore}`;
+  };
+  paper.onclick = function () {
+    pickcomputerChoice();
+    if (computerChoice === choice[0]) {
+      document.getElementById("myP").textContent =
+        `You chose paper. Computer chose ${computerChoice}. You Win`;
+      playerScore++;
+    } else if (computerChoice === choice[1]) {
+      document.getElementById("myP").textContent =
+        `You chose paper. Computer chose ${computerChoice}. Tie`;
+    } else {
+      document.getElementById("myP").textContent =
+        `You chose paper. Computer chose ${computerChoice}. You Lose`;
+      computerScore++;
+    }
+    score.textContent = `Player: ${playerScore} | Computer: ${computerScore}`;
+  };
+  scissors.onclick = function () {
+    pickcomputerChoice();
+    if (computerChoice === choice[0]) {
+      document.getElementById("myP").textContent =
+        `You chose scissors. Computer chose ${computerChoice}. You Lose`;
+      computerScore++;
+    } else if (computerChoice === choice[1]) {
+      document.getElementById("myP").textContent =
+        `You chose scissors. Computer chose ${computerChoice}. You Win`;
+      playerScore++;
+    } else {
+      document.getElementById("myP").textContent =
+        `You chose scissors. Computer chose ${computerChoice}. Tie`;
+    }
+    score.textContent = `Player: ${playerScore} | Computer: ${computerScore}`;
+  };
+
+  // == convers both into the same type
+  // === is better for comparing
+  // !== instead opf !=
+</script>
