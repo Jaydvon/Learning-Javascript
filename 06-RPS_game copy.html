@@ -1,0 +1,54 @@
+<!doctype html>
+
+<html>
+  <head>
+    <title>Rock Paper Scissors</title>
+  </head>
+  <body>
+    <h1>Rock Paper Scissors</h1>
+    <p id="myP"></p>
+
+    <div class="btns" id="btns">
+      <button id="rock">Rock</button>
+      <button id="paper">Paper</button>
+      <button id="scissors">Scissors</button>
+    </div>
+    <p id="score"></p>
+  </body>
+</html>
+
+<script>
+  function playRound(playerChoice) {
+    const computerChoice = getComputerChoice();
+    const outcome = getWinner(playerChoice, computerChoice);
+
+    const result = document.getElementById("myP");
+    result.textContent = `You picked ${playerChoice}. Computer picked ${computerChoice}. ${outcome}`;
+  }
+  function getComputerChoice() {
+    let randomNum = Math.floor(Math.random() * 3);
+    const choice = ["rock", "paper", "scissors"];
+    let computerChoice = choice[randomNum];
+    console.log(computerChoice);
+    return computerChoice;
+  }
+  function getWinner(playerChoice, computerChoice) {
+    if (playerChoice === computerChoice) {
+      return "It's a tie!";
+    } else if (
+      (playerChoice === "rock" && computerChoice === "scissors") ||
+      (playerChoice === "paper" && computerChoice === "rock") ||
+      (playerChoice === "scissors" && computerChoice === "paper")
+    ) {
+      return "You win!";
+    } else {
+      return "Computer wins!";
+    }
+  }
+  document.getElementById("rock").onclick = () => playRound("rock");
+  document.getElementById("paper").onclick = () => playRound("paper");
+  document.getElementById("scissors").onclick = () => playRound("scissors");
+  // == convers both into the same type
+  // === is better for comparing
+  // !== instead opf !=
+</script>
