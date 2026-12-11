@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+
+<html>
+    <head>
+        <title>Do you Know Jeremiah Quiz!</title>
+        <link rel="icon" type="image/png" href="assets/img/animated profilePick.png">
+        <style>
+            .quiz-container{
+
+                text-align: center;
+                font-size: 20px;
+                font-weight: bold;
+                margin-top: 50px;
+            }
+            .answers{
+                    text-align: left;
+                    font-size: 20px;
+                    width: fit-content;
+                    margin: 20px auto;
+
+                    }
+            .submit{
+                background-color: #ddff00;
+                border-radius: 1px;
+                font-weight: bold;
+              
+
+                padding: 10px 15px 10px 15px;
+
+
+            }
+            .submit:hover{
+                cursor: pointer;
+                background-color: #bed910;
+                  box-shadow: 0px 0px 10px #000000;
+            }
+            .img{
+                display: block;
+                width: 400px;
+                height: auto;
+                margin: 30px auto;
+            }
+
+        </style>
+    </head>
+    <body>
+        <div class="quiz-container">
+            <h1>Do you Know Jeremiah Quiz!</h1>
+        <label id ='question'>What is my favorite color?</label>
+      
+            <div class="answers">
+            <br><input type="radio" id="answer1" name ="1"> 
+            <label id="asw1" for ="answer1">  </label> <br> 
+
+            <input type="radio" id="answer2" name ="1"> 
+            <label id="asw2" for ="answer2">  </label> <br>
+
+            <input type="radio" id="answer3" name ="1">
+            <label id="asw3" for ="answer3">  </label> <br>
+
+            <input type="radio" id="answer4" name ="1"> 
+            <label id="asw4" for ="answer4">  </label> <br><br>
+        </div>  
+            <button id="submit" class="submit">Next</button>
+            <button id="reset" class ="submit" hidden>reset</button>
+            
+            <p>Do You Know me?</p>
+            <p> Rules: <br>
+                1.Do Not Refresh At the End. Press Reset.
+            
+            </p>
+            <img src="assets/img/animated profilePick.png" class="img">
+
+        </div>
+
+        </body>
+
+<script>
+
+    const label = document.getElementById('question');
+
+    const submit = document.getElementById('submit');
+    const reset = document.getElementById('reset');
+    let asw1 = document.getElementById('asw1');
+    let asw2 = document.getElementById('asw2');
+    let asw3 = document.getElementById('asw3');
+    let asw4 = document.getElementById('asw4');
+
+    let answer1 = document.getElementById('answer1');
+    let answer2 = document.getElementById('answer2');
+    let answer3 = document.getElementById('answer3');
+    let answer4 = document.getElementById('answer4');
+
+    let name = prompt('What is your name?','Jeremiah');
+                
+    const questions = [
+        'What is my favorite color?',
+        'What is my favorite TV Show?',  
+        'What is my favorite movie?', 
+        'Who is my favorite actor?',
+        'What is my favorite food?',  
+        'Who is my favorite comedian?',
+        'Who is the greatest basketball player of all time?',
+         'Bonus: Which college football team is known as the greatest team ever?',
+         'What is my favorite Video Game?',
+         'What is my biggest pet peeve?',
+         
+         'What would I rather give up for a year?',
+         'If I were arrested, what would it most likey be for?',
+
+
+
+    ];
+
+    let answs1 = ['Blue','Breaking Bad' , 'The Notebook', 'Megan Fox','Alfredo', 'Kevin Hart','Kobe','2026 Michigan😂', '2k17','Hearing Someone Eating🤢', 'Basketball','Murda']; 
+    let answs2 = ['Red','Game Of Thrones' , 'Avengers', 'Denzel Washington','Pizza', 'Chris Rock', 'Shaq','2001 Mami(The U)','Call of Duty: MW3','London','Video games','Speeding']; 
+    let answs3 = ['Green','Walking Dead' , 'Bad Boys', 'Brad Pitt','Roast and Gravy', 'Martin Lawrence','MJ', '2025 Indiana','R6','Bad Drivers🙄','Social media','Street Fight']; 
+    let answs4 = ['Yellow','One Tree Hill' , 'The Equalizer', 'Will Smith','Mary-me Chicken', 'Kat Williams','Lebron','2019 LSU',"GTA 5", 'Obnoxiously Loud ppl🔊', 'Fast food','Theft']; 
+
+    let correctAnsws = ['Red','Game Of Thrones' , 'The Notebook', 'Denzel Washington','Roast and Gravy', 'Martin Lawrence', 'Lebron','2019 LSU','Call of Duty: MW3','Hearing Someone Eating🤢', 'Social media', 'Speeding'];
+
+    let i = 0;
+
+    displayQuestion(i);
+
+    function displayQuestion(i){
+
+        asw1.textContent = answs1[i];
+        asw2.textContent = answs2[i];
+        asw3.textContent = answs3[i];
+        asw4.textContent = answs4[i];
+
+        answer1.value = answs1[i];
+        answer2.value = answs2[i];
+        answer3.value = answs3[i];
+        answer4.value = answs4[i];
+
+        answer1.checked = false;
+        answer2.checked = false;
+        answer3.checked = false;
+        answer4.checked = false;
+
+         asw1.hidden = false;
+        asw2.hidden = false;
+        asw3.hidden = false;
+        asw4.hidden = false;
+
+        answer1.hidden = false;
+        answer2.hidden = false;
+        answer3.hidden = false;
+        answer4.hidden = false;
+
+    }
+
+    function endMessage(){
+        asw1.hidden = true;
+        asw2.hidden = true;
+        asw3.hidden = true;
+        asw4.hidden = true;
+
+        answer1.hidden = true;
+        answer2.hidden = true;
+        answer3.hidden = true;
+        answer4.hidden = true;
+
+        label.textContent = `Thank you for participating ${name}. DO NOT REFRESH PAGE. CLICK RESET.`;
+
+
+    }
+   
+   let selectedAnswer;
+
+    submit.onclick = function(){
+    let selected = document.querySelector('input[name="1"]:checked');
+    selectedAnswer = selected.value;
+    //alert(selectedAnswer);
+    
+     let outcome = check(selected,correctAnsws,i);
+     
+
+        if(i < questions.length-1){
+        i++;
+        label.textContent = questions[i];
+       
+        }else{
+           // label.textContent = 'final score';
+            //alert(`${name}'s score is ${outcome}% correct`);
+            endMessage();
+            console.log(`${name}'s score is ${outcome}% correct`);
+            if(outcome >= 80){
+                console.log('Twinnnnnn');
+
+            }else if(outcome <80 && outcome >=50){
+                console.log('Inner Circle');
+            }else{
+                console.log('We cool or whatever');
+            }
+            reset.hidden = false;
+
+        }
+        
+        if(i){
+         displayQuestion(i);
+         
+
+        }
+        
+      
+    }
+        let count = 0;
+        let correct = 0;
+    function check(selected, correctAnsws, i) {
+        let selectedIndex = Array.from(document.querySelectorAll('input[name="1"]')).indexOf(selected);
+     
+
+        if (selectedIndex !== -1) {
+            if (selected.value === correctAnsws[i]) {
+             
+                correct++;
+                count++;
+                return (correct / count) * 100 
+            } else {
+                //alert('Incorrect');
+                count++;
+                return (correct / count) * 100 
+
+            }
+        }else{
+            return 'Something went wrong';
+        }
+
+       
+    }
+
+reset.onclick = function(){
+
+     i = 0;
+    count = 0;
+    correct = 0;
+    selectedAnswer = undefined;
+
+    answer1.checked = false;
+    answer2.checked = false;
+    answer3.checked = false;
+    answer4.checked = false;
+
+    label.textContent = questions[i];
+    
+
+    reset.hidden = true;
+    submit.hidden = false;
+    name = prompt('What is your name?','Jeremiah');
+    displayQuestion(i);
+}
+</script>
+</html>
